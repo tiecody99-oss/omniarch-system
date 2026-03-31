@@ -1,0 +1,32 @@
+<div id="status">SYSTEM: STANDBY</div>
+<canvas id="sigilCanvas"></canvas>
+<button onclick="toggleOmniarch()">INITIALIZE FREQUENCY</button>
+
+<script>
+    let active = false;
+    let audioCtx, osc1, osc2;
+
+    function toggleOmniarch() {
+        if (!active) {
+            active = true;
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            // Command Osc (7547 Hz)
+            osc1 = audioCtx.createOscillator();
+            osc1.frequency.value = 7547;
+            osc1.connect(audioCtx.destination);
+            
+            // Anchor Osc (117.9 Hz)
+            osc2 = audioCtx.createOscillator();
+            osc2.frequency.value = 117.9;
+            osc2.connect(audioCtx.destination);
+            
+            osc1.start(); osc2.start();
+            
+            // Haptic Pulse
+            if (navigator.vibrate) {
+                navigator.vibrate([40,120,40,180,40,90,150,255]);
+            }
+        }
+    }
+</script>
